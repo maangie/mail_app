@@ -1,15 +1,17 @@
-Rails.application.configure do
-  config.action_mailer.delivery_method = :smtp
-  config.action_mailer.raise_delivery_errors = true
-
-  smtp_settings = Hash.new
-  smtp_settings[:enable_starttls_auto] = true
-  smtp_settings[:address] = 'smtp.gmail.com'
-  smtp_settings[:port] = '587'
-  smtp_settings[:domain] = 'smtp.gmail.com'
-  smtp_settings[:authentication] = 'plain'
-  smtp_settings[:user_name] = Rails.application.secrets.user_name
-  smtp_settings[:password] = Rails.application.secrets.password
-
-  config.action_mailer.smtp_settings = smtp_settings
+# 環境変数 USER_NAME と PASSWORD があれば、Gmail の SMTP でメールを送る。
+# テストでは実際に送らない (config/environments/test.rb の :test を使う)。
+if ENV["USER_NAME"].present? && !Rails.env.test?
+  Rails.application.configure do
+    config.action_mailer.delivery_method = :smtp
+    config.action_mailer.raise_delivery_errors = true
+    config.action_mailer.smtp_settings = {
+      enable_starttls_auto: true,
+      address: "smtp.gmail.com",
+      port: 587,
+      domain: "smtp.gmail.com",
+      authentication: "plain",
+      user_name: ENV["USER_NAME"],
+      password: ENV["PASSWORD"]
+    }
+  end
 end

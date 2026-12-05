@@ -1,15 +1,15 @@
-class NoticeMailer < ActionMailer::Base
-  default from: 'from@example.com'
+# アクセスしてきたブラウザの情報を、環境変数 USER_NAME のアドレスに知らせるメイラー。
+class NoticeMailer < ApplicationMailer
+  default from: "from@example.com"
 
-  # Subject can be set in your I18n file at config/locales/en.yml
-  # with the following lookup:
+  # ブラウザの情報を書いた確認のメールを作る。件名は "Sendmail confirm"。
   #
-  #   en.notice_mailer.sendmail_confirm.subject
-  #
+  # client_info:: リクエストの環境変数を 1 行ずつ "名前<TAB>値" で並べた文字列
+  # 戻り値:: Mail::Message
   def sendmail_confirm(client_info)
     @client_info = client_info
-    @greeting = 'Hi'
+    @greeting = "Hi"
 
-    mail to: Rails.application.secrets.user_name
+    mail to: ENV["USER_NAME"]
   end
 end
