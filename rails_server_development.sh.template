@@ -1,2 +1,3 @@
 #!/bin/sh
-USER_NAME='foo@example.com' PASSWORD='foobar' rails s
+# Gmail のアドレスとアプリパスワードを書き換えて使う。送信先もこのアドレスになる。
+USER_NAME='foo@example.com' PASSWORD='foobar' bin/rails server
